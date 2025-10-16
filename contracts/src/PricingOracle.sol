@@ -10,10 +10,8 @@ contract PricingOracle is Ownable, ReentrancyGuard {
     IPyth public immutable pyth;
 
     // Pyth Price Feed IDs
-    bytes32 public constant ETH_USD_FEED =
-        0xff61491a931112ddf1bd8147cd1b641375f79f5825126d665480874634fd0ace;
-    bytes32 public constant USD_INR_FEED =
-        0x0ac0f9a2886fc2dd708bc66cc2cea359052ce89d324f45d95fadbc6c4fcf1809;
+    bytes32 public constant ETH_USD_FEED = address(0);
+    bytes32 public constant USD_INR_FEED = address(0);
 
     // Maximum price age (in seconds) before considering price stale
     uint256 public constant MAX_PRICE_AGE = 172800; // 48 hours (for testing with stale USD/INR feeds)

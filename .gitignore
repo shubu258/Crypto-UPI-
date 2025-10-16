@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.next/
+.cache/
+
+# Environment files
+.env
+.env.local
+.env.*
+*.env
+
+# Build files
+dist/
+build/
+out/
+
+# System files
+.DS_Store
+*.pem
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local files
+*.local

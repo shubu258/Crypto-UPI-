@@ -10,7 +10,8 @@ import {SwapParams} from "@uniswap/v4-core/src/types/PoolOperation.sol";
 import {IHooks} from "@uniswap/v4-core/src/interfaces/IHooks.sol";
 import {TreasuryHook} from "./TreasuryHook.sol";
 
-contract PoolManagerWrapper is Ownable {
+contract PoolManagerWrapper is Ownable { // It ensures swaps happen only through authorized relayers, certain pools are enabled/disabled by the owner,
+// and allows safe claiming of tokens from the Treasury.
     IPoolManager public immutable poolManager;
     TreasuryHook public immutable treasuryHook;
     mapping(bytes32 => bool) public poolEnabled;
@@ -65,7 +66,9 @@ contract PoolManagerWrapper is Ownable {
         liquidPoolHash = keccak256(abi.encode(liquidPool));
     }
 
-    function swapWithHook(
+//Initiate a swap on a specific Uniswap v4 pool through the PoolManager using custom hook data.
+// Triggers a swap execution through Uniswap with TreasuryHook logic applied (e.g., custom fees, treasury cuts, etc.).
+    function swapWithHook( 
         PoolKey calldata poolKey,
         bytes32 txnId,
         address user,
@@ -105,6 +108,9 @@ contract PoolManagerWrapper is Ownable {
         emit SwapSubmitted(poolKeyHash, txnId, user, mode, false);
     }
 
+// This is the callback function Uniswap calls during the unlock() process.
+// Returns the delta (net balance change).
+// Actually performs the swap operation in the Uniswap v4 pool.
     function unlockCallback(
         bytes calldata data
     ) external returns (bytes memory) {
